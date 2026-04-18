@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>NeoH4ck | Portafolio Ciberpunk</title>
+  <!-- Bootstrap 5 + Icons + Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: tipografía futurista -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 30%, #0a0f1a, #03060c);
+      background-attachment: fixed;
+      font-family: 'Space Grotesk', sans-serif;
+      color: #e0f2fe;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Efecto CRT / scanlines */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(0, 255, 255, 0.02) 0px, rgba(0, 255, 255, 0.02) 2px, transparent 2px, transparent 6px);
+      z-index: 999;
+    }
+
+    /* Estilo neón ciberpunk */
+    .neon-text {
+      text-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 20px #0ff;
+      color: #0ff;
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    .glow-border {
+      box-shadow: 0 0 8px rgba(0, 255, 255, 0.4), 0 0 2px #0ff;
+      transition: all 0.2s ease;
+    }
+
+    .btn-neon {
+      background: transparent;
+      border: 1.5px solid #0ff;
+      color: #0ff;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: 0.2s;
+      box-shadow: 0 0 6px rgba(0, 255, 255, 0.3);
+    }
+
+    .btn-neon:hover {
+      background: #0ff;
+      color: #0a0f1a;
+      box-shadow: 0 0 20px #0ff;
+      border-color: #0ff;
+      transform: translateY(-2px);
+    }
+
+    /* Navbar estilo glitch */
+    .navbar {
+      background: rgba(5, 10, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #0ff;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+    }
+
+    .navbar-brand {
+      font-family: 'Share Tech Mono', monospace;
+      font-weight: bold;
+      font-size: 1.7rem;
+      letter-spacing: 2px;
+      color: #0ff !important;
+      text-shadow: 0 0 4px cyan;
+    }
+
+    .nav-link {
+      color: #bbf0ff !important;
+      font-weight: 500;
+      margin: 0 6px;
+      transition: 0.2s;
+    }
+
+    .nav-link:hover {
+      color: #0ff !important;
+      text-shadow: 0 0 5px cyan;
+    }
+
+    /* Hero section */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      padding: 5rem 0;
+      position: relative;
+    }
+
+    .hero-img {
+      border-radius: 30px;
+      border: 2px solid #0ff;
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+      transition: transform 0.3s;
+      max-width: 280px;
+      width: 100%;
+      background: #11161f;
+      padding: 5px;
+    }
+
+    .hero-img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 35px cyan;
+    }
+
+    /* Tarjetas tecnológicas */
+    .tech-card {
+      background: rgba(12, 20, 30, 0.6);
+      backdrop-filter: blur(4px);
+      border: 1px solid #0ff;
+      border-radius: 20px;
+      padding: 1rem 0.5rem;
+      text-align: center;
+      transition: all 0.25s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .tech-card i {
+      font-size: 2.5rem;
+      color: #0ff;
+      text-shadow: 0 0 6px cyan;
+    }
+
+    .tech-card:hover {
+      transform: translateY(-8px);
+      border-color: #f0f;
+      box-shadow: 0 0 20px #ff00cc88, 0 0 10px cyan;
+    }
+
+    /* Proyectos cards */
+    .project-card {
+      background: rgba(8, 16, 24, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      border: 1px solid rgba(0, 255, 255, 0.4);
+      overflow: hidden;
+      transition: 0.25s;
+      height: 100%;
+    }
+
+    .project-card:hover {
+      border-color: #0ff;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+      transform: translateY(-6px);
+    }
+
+    .project-img {
+      height: 180px;
+      background: linear-gradient(135deg, #0a2b3b, #001122);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      border-bottom: 1px solid cyan;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid #0ff;
+      color: #0ff;
+      margin: 0 6px;
+      border-radius: 40px;
+      padding: 6px 18px;
+      transition: 0.2s;
+      font-weight: 500;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: #0ff;
+      color: #0a0f1a;
+      box-shadow: 0 0 12px cyan;
+    }
+
+    footer {
+      background: #03060cee;
+      border-top: 1px solid #0ff;
+      margin-top: 3rem;
+    }
+
+    .social-icon {
+      font-size: 1.8rem;
+      margin: 0 12px;
+      color: #bbf0ff;
+      transition: 0.2s;
+      display: inline-block;
+    }
+
+    .social-icon:hover {
+      color: #0ff;
+      transform: translateY(-4px);
+      text-shadow: 0 0 8px cyan;
+    }
+
+    #backToTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #0ff22d33;
+      backdrop-filter: blur(6px);
+      border: 1px solid #0ff;
+      color: #0ff;
+      font-size: 1.6rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 1000;
+      transition: 0.2s;
+    }
+
+    #backToTop:hover {
+      background: #0ff;
+      color: black;
+      box-shadow: 0 0 20px cyan;
+    }
+
+    @media (max-width: 768px) {
+      .hero-img {
+        max-width: 200px;
+        margin-bottom: 20px;
+      }
+      .filter-btn {
+        margin-bottom: 8px;
+      }
+      .neon-text {
+        font-size: 2rem;
+      }
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0f1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0ff;
+      border-radius: 10px;
+    }
+
+    /* efectos glitch para títulos */
+    .glitch {
+      animation: glitch 1s infinite;
+    }
+    @keyframes glitch {
+      0% { text-shadow: -2px 0 red, 2px 0 blue; opacity: 0.9; }
+      50% { text-shadow: 2px 0 red, -2px 0 blue; }
+      100% { text-shadow: -2px 0 red, 2px 0 blue; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar futurista -->
+  <nav class="navbar navbar-expand-lg sticky-top px-3 px-md-5">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#"><i class="fas fa-microchip me-2"></i> [N3O_H4CK]</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" style="background:#0ff22d; border:none;">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#home"><i class="fas fa-terminal me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#stack"><i class="fas fa-cogs me-1"></i>Stack</a></li>
+          <li class="nav-item"><a class="nav-link" href="#proyectos"><i class="fas fa-code-branch me-1"></i>Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto"><i class="fas fa-user-astronaut me-1"></i>Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero container">
+    <div class="row align-items-center gy-5">
+      <div class="col-md-5 text-center text-md-start order-md-1 order-2">
+        <div class="badge bg-dark text-info mb-3 p-2" style="border-left: 4px solid #0ff;"><i class="fas fa-shield-haltered"></i>  CYBER SECURITY & DEV</div>
+        <h1 class="display-4 fw-bold neon-text" style="font-size: 3.2rem;">Michael Zukaritas</h1>
+        <p class="lead mt-3" style="color:#b3ecff;">Fullstack Developer & Ethical Hacker. Construyendo el futuro con líneas de código y fuego sintético.</p>
+        <p class="mb-4"><i class="fas fa-map-marker-alt me-2 text-info"></i> CDMX / Neo-Tokio · <i class="fas fa-brain me-1"></i> Inteligencia artificial + Blockchain</p>
+        <a href="#proyectos" class="btn btn-neon me-3 px-4 py-2"><i class="fas fa-arrow-down"></i> Ver proyectos</a>
+        <a href="#contacto" class="btn btn-outline-light px-4 py-2"><i class="fab fa-github"></i> Conectar</a>
+      </div>
+      <div class="col-md-5 offset-md-1 text-center order-md-2 order-1">
+        <div class="position-relative">
+          <img src="https://placehold.co/400x400/0a1020/0ff?text=H4CK3R&font=monospace" alt="Foto perfil ciberpunk" class="hero-img img-fluid">
+          <div class="position-absolute bottom-0 end-0 bg-dark p-2 rounded-circle" style="border:1px solid cyan;">
+            <i class="fas fa-camera-retro text-info"></i>
+          </div>
+        </div>
+        <div class="mt-3"><span class="badge bg-black text-info"><i class="fas fa-bolt"></i> #LIVE_DEBUG</span> <span class="badge bg-black text-warning"><i class="fas fa-skull"></i> root@k4el3n</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack Tecnológico (tarjetas brillantes) -->
+  <section id="stack" class="container my-5 pt-4">
+    <div class="text-center mb-5">
+      <h2 class="neon-text" style="font-size: 2.5rem;"><i class="fas fa-microchip"></i>  TECH_STACK  <i class="fas fa-code"></i></h2>
+      <div class="mx-auto" style="width: 80px; height: 3px; background: #0ff; box-shadow: 0 0 8px cyan;"></div>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2"><div class="tech-card"><i class="fab fa-js"></i><p class="mt-2 mb-0 fw-bold">JavaScript</p><small>ES2023</small></div></div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2"><div class="tech-card"><i class="fab fa-react"></i><p class="mt-2 mb-0 fw-bold">React</p><small>Hooks + Redux</small></div></div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2"><div class="tech-card"><i class="fab fa-python"></i><p class="mt-2 mb-0 fw-bold">Python</p><small>FastAPI</small></div></div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2"><div class="tech-card"><i class="fab fa-node-js"></i><p class="mt-2 mb-0 fw-bold">Node.js</p><small>Express</small></div></div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2"><div class="tech-card"><i class="fas fa-database"></i><p class="mt-2 mb-0 fw-bold">MongoDB</p><small>Atlas</small></div></div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2"><div class="tech-card"><i class="fab fa-bootstrap"></i><p class="mt-2 mb-0 fw-bold">Bootstrap5</p><small>+CSS Grid</small></div></div>
+    </div>
+    <div class="row mt-4 justify-content-center">
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2"><div class="tech-card"><i class="fab fa-git-alt"></i><p class="mt-2 mb-0 fw-bold">Git/GitHub</p><small>CI/CD</small></div></div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2"><div class="tech-card"><i class="fas fa-shield-haltered"></i><p class="mt-2 mb-0 fw-bold">Pentesting</p><small>Kali, Burp</small></div></div>
+    </div>
+  </section>
+
+  <!-- Proyectos con filtros dinámicos -->
+  <section id="proyectos" class="container my-5 pt-3">
+    <div class="text-center mb-4">
+      <h2 class="neon-text"><i class="fas fa-project-diagram"></i>  PROYECTOS  <i class="fas fa-terminal"></i></h2>
+      <p class="text-info-50">Sistemas ofensivos, apps descentralizadas y UI de vanguardia.</p>
+    </div>
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="web">Web App</button>
+      <button class="filter-btn" data-filter="cyber">Ciberseguridad</button>
+      <button class="filter-btn" data-filter="blockchain">Blockchain</button>
+    </div>
+
+    <div class="row g-4" id="projectsContainer">
+      <!-- Proyectos -->
+      <div class="col-md-6 col-lg-4 project-item" data-category="web">
+        <div class="project-card">
+          <div class="project-img"><i class="fas fa-globe"></i> <i class="fas fa-lock"></i></div>
+          <div class="p-3">
+            <h5><i class="fas fa-code-branch me-2 text-info"></i>CyberDashboard</h5>
+            <p>Panel de monitoreo de tráfico en tiempo real con gráficos D3.js y API REST, autenticación JWT.</p>
+            <div><span class="badge bg-dark text-info">React</span> <span class="badge bg-dark text-info">Node</span> <span class="badge bg-dark text-info">Socket.io</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 project-item" data-category="cyber">
+        <div class="project-card">
+          <div class="project-img"><i class="fas fa-skull-crossbones"></i> <i class="fas fa-shield-virus"></i></div>
+          <div class="p-3">
+            <h5><i class="fas fa-bug me-2 text-info"></i>NmapXploit</h5>
+            <p>Herramienta de escaneo de puertos y vulnerabilidades, informes en PDF, interfaz CLI + Web.</p>
+            <div><span class="badge bg-dark text-info">Python</span> <span class="badge bg-dark text-info">Flask</span> <span class="badge bg-dark text-info">Nmap</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 project-item" data-category="blockchain">
+        <div class="project-card">
+          <div class="project-img"><i class="fab fa-ethereum"></i> <i class="fas fa-coins"></i></div>
+          <div class="p-3">
+            <h5><i class="fas fa-link me-2 text-info"></i>SmartVault</h5>
+            <p>Contrato inteligente para custodia de activos en Ethereum, integración con Web3 y MetaMask.</p>
+            <div><span class="badge bg-dark text-info">Solidity</span> <span class="badge bg-dark text-info">Hardhat</span> <span class="badge bg-dark text-info">Ethers</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 project-item" data-category="web">
+        <div class="project-card">
+          <div class="project-img"><i class="fas fa-chart-line"></i> <i class="fas fa-brain"></i></div>
+          <div class="p-3">
+            <h5><i class="fas fa-robot me-2 text-info"></i>AI_CodeHelper</h5>
+            <p>Asistente de código con GPT-Neo, resaltado de sintaxis, sugerencias en tiempo real.</p>
+            <div><span class="badge bg-dark text-info">Next.js</span> <span class="badge bg-dark text-info">OpenAI</span> <span class="badge bg-dark text-info">Tailwind</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 project-item" data-category="cyber">
+        <div class="project-card">
+          <div class="project-img"><i class="fas fa-fingerprint"></i> <i class="fas fa-user-secret"></i></div>
+          <div class="p-3">
+            <h5><i class="fas fa-encryption me-2 text-info"></i>CryptoCipher</h5>
+            <p>Aplicación de cifrado simétrico y asimétrico, generación de claves RSA, interfaz oscura.</p>
+            <div><span class="badge bg-dark text-info">Vue.js</span> <span class="badge bg-dark text-info">CryptoJS</span> <span class="badge bg-dark text-info">WebCrypto</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 project-item" data-category="blockchain">
+        <div class="project-card">
+          <div class="project-img"><i class="fas fa-chart-simple"></i> <i class="fas fa-chart-line"></i></div>
+          <div class="p-3">
+            <h5><i class="fas fa-chart-pie me-2 text-info"></i>DeFi Yield</h5>
+            <p>Dashboard de staking y farming, tracking de pools en BSC / Polygon, datos en tiempo real.</p>
+            <div><span class="badge bg-dark text-info">Web3.js</span> <span class="badge bg-dark text-info">Chart.js</span> <span class="badge bg-dark text-info">Express</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer + iconos sociales + botón volver arriba -->
+  <footer id="contacto" class="pt-5 pb-4">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-md-5">
+          <h4 class="text-info"><i class="fas fa-user-ninja"></i>  Michael Zukaritas</h4>
+          <p>Desarrollador de sistemas de alta seguridad, apasionado por la automatización y las interfaces inmersivas. Disponible para colaboraciones tóxicas de alto nivel.</p>
+          <div class="mt-3">
+            <i class="fas fa-envelope me-2 text-info"></i> vex@neohack.cyber<br>
+            <i class="fab fa-discord me-2 text-info"></i> vex#4040
+          </div>
+        </div>
+        <div class="col-md-4">
+          <h5 class="text-info"><i class="fas fa-hashtag"></i> Redes Sociales</h5>
+          <div class="mt-2">
+            <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fas fa-terminal"></i></a>
+          </div>
+          <div class="mt-3">
+            <p class="mb-0"><i class="fas fa-copyright"></i> 2026 NeoHack Industries — Licencia MIT</p>
+            <small><i class="fas fa-radiation"></i> built with Bootstrap 5, JS vanilla & dark cyber magic</small>
+          </div>
+        </div>
+        <div class="col-md-3 text-md-end">
+          <div class="mb-3">
+            <span class="badge bg-black text-info p-2"><i class="fas fa-qrcode"></i> CONNECT: vercel/gh-pages</span>
+          </div>
+          <button id="footerBtn" class="btn btn-neon w-100"><i class="fas fa-arrow-up"></i> Volver Arriba</button>
+          <p class="mt-3"><i class="fas fa-shield-haltered text-info"></i> Modo H4CK activado</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante Volver Arriba -->
+  <div id="backToTop"><i class="fas fa-chevron-up"></i></div>
+
+  <!-- Bootstrap JS + Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Filtros dinámicos de proyectos
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projects = document.querySelectorAll('.project-item');
+    
+    function filterProjects(category) {
+      projects.forEach(project => {
+        if(category === 'all' || project.getAttribute('data-category') === category) {
+          project.style.display = 'block';
+        } else {
+          project.style.display = 'none';
+        }
+      });
+    }
+    
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // actualizar active visual
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filterValue = btn.getAttribute('data-filter');
+        filterProjects(filterValue);
+      });
+    });
+    
+    // Botón Volver arriba (ambos: footer + flotante)
+    const backTopBtn = document.getElementById('backToTop');
+    const footerBtn = document.getElementById('footerBtn');
+    
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    if(backTopBtn) backTopBtn.addEventListener('click', scrollToTop);
+    if(footerBtn) footerBtn.addEventListener('click', scrollToTop);
+    
+    // Mostrar / Ocultar botón flotante según scroll
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        backTopBtn.style.display = 'flex';
+      } else {
+        backTopBtn.style.display = 'none';
+      }
+    });
+    
+    // Efecto hover dinámico en el navbar + cambio de color sutil en los textos
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('mouseenter', () => {
+        link.style.transition = '0.2s';
+      });
+    });
+    
+    // Añadir pequeño efecto de "glitch" al azar en el título principal
+    const heroTitle = document.querySelector('.neon-text');
+    if(heroTitle) {
+      setInterval(() => {
+        if(Math.random() > 0.85) {
+          heroTitle.classList.add('glitch');
+          setTimeout(() => heroTitle.classList.remove('glitch'), 150);
+        }
+      }, 3000);
+    }
+    
+    // Smooth scroll para anclas (cualquier enlace interno)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if(href === "#" || href === "") return;
+        const target = document.querySelector(href);
+        if(target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+    
+    // console hacker theme
+    console.log("%c⚡ NeoH4CK Portafolio Online | Modo oscuro + filtros activos", "color: #0ff; font-size: 16px; font-family: monospace");
+  </script>
+</body>
+</html>
